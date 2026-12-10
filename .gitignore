@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+data/
+playwright-report/
+test-results/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Abandoned scaffold directory (Antigravity built the real app at repo root)
+resume-jd-fit-analyzer/
+
+# Local environment overrides with real credentials
+.env.local
+
+# WorkBuddy internal memory/logs
+.workbuddy/
