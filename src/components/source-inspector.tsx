@@ -18,13 +18,16 @@ export function SourceInspector({
   onClose,
 }: SourceInspectorProps) {
   const [activeDoc, setActiveDoc] = useState<SourceDoc>(activeSpan?.doc ?? "resume");
+  const [lastSpanDoc, setLastSpanDoc] = useState<SourceDoc | null>(activeSpan?.doc ?? null);
   const markRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (activeSpan) {
-      setActiveDoc(activeSpan.doc);
-    }
-  }, [activeSpan]);
+  // Adjust state during render when the selected span changes document, rather
+  // than in an effect (React: "you might not need an effect"). This avoids the
+  // cascading re-render that react-hooks/set-state-in-effect flags.
+  if (activeSpan && activeSpan.doc !== lastSpanDoc) {
+    setLastSpanDoc(activeSpan.doc);
+    setActiveDoc(activeSpan.doc);
+  }
 
   useEffect(() => {
     if (activeSpan && activeSpan.verified && markRef.current) {

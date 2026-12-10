@@ -27,7 +27,11 @@ type StoredRecord = z.infer<typeof StoredRecordSchema>;
 export function resolveLocalStorePath(): string {
   const custom = process.env.LOCAL_STORE_PATH?.trim();
   if (custom) {
-    return path.isAbsolute(custom) ? custom : path.resolve(process.cwd(), custom);
+    // Turbopack cannot statically scope this runtime path; the value comes from
+    // LOCAL_STORE_PATH (dev/test override) and never affects route bundling.
+    return path.isAbsolute(custom)
+      ? custom
+      : path.resolve(/* turbopackIgnore: true */ process.cwd(), custom);
   }
   return path.join(process.cwd(), "data", "analyses.json");
 }

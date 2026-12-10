@@ -71,8 +71,8 @@ export function AnalyzerWorkspace() {
 
   const abortRef = useRef<AbortController | null>(null);
 
-  const loadHistory = useCallback(async (query = "") => {
-    setHistoryLoading(true);
+  const loadHistory = useCallback(async (query = "", resetLoading = true) => {
+    if (resetLoading) setHistoryLoading(true);
     try {
       const qs = query.trim()
         ? `?q=${encodeURIComponent(query.trim())}&limit=20`
@@ -91,7 +91,11 @@ export function AnalyzerWorkspace() {
   }, []);
 
   useEffect(() => {
-    void loadHistory();
+    // Legitimate external-system sync (mount-time fetch); state updates happen
+    // only inside the async callback after await, never synchronously in the
+    // effect body. The lint rule cannot see through the useCallback wrapper.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch on mount
+    void loadHistory("", false);
   }, [loadHistory]);
 
   const handleFilePick = (picked: File | null) => {
