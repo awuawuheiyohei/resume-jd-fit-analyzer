@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.3.0",

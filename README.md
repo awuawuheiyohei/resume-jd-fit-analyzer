@@ -103,7 +103,18 @@ npm run build
 
 # Playwright end-to-end happy path (uses deterministic server fixture when E2E_MOCK_GEMINI=1)
 npm run test:e2e
+
+# Live Gemini API chains (real key required; bypasses the mock client)
+# Verifies: Flash JSON-schema extraction -> Pro streamed JSON reasoning -> embedding
+npm run verify:live
 ```
+
+`verify:live` reads the key from `.env.local` (never prints it) and exercises the
+same SDK call shapes as `src/lib/gemini.ts`: `interactions.create` with a JSON
+`response_format` schema (Flash), `stream: true` with `step.delta` events (Pro),
+and `models.embedContent` with `outputDimensionality` (embedding). It exits 0
+only when all three succeed, which surfaces model-name or schema incompatibilities
+that type checking and mock tests cannot catch.
 
 ---
 
