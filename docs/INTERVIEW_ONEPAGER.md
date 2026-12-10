@@ -60,4 +60,6 @@ flowchart LR
 | `npm test` | 6 个文件 / 22 项通过 |
 | `npm run build` | 通过，4 条路由生成 |
 
-> 注：`npm run verify:live` 的三条真实链路需填入真实 `GEMINI_API_KEY` 后执行；当前 `.env.local` 为占位值，脚本会安全中止。
+> 注 1：GitHub 推送钩子当时仍显示旧的 14 项漏洞，那是基于旧依赖快照的即时提示；Dependabot 需重新扫描。以刷新后的 Security 页与本地 `npm audit`（0 漏洞）为准。
+>
+> 注 2：`npm run verify:live` 的三条真实链路需填入真实 `GEMINI_API_KEY` 后执行；当前 `.env.local` 为占位值，脚本会安全中止。
